@@ -1,0 +1,168 @@
+Comandos Comunes de Git
+
+1. Configuración Inicial (Una sola vez)
+Estos comandos se usan la primera vez que configuras Git en tu máquina.
+
+Comando
+
+Descripción
+
+Ejemplo
+
+git config --global user.name "Tu Nombre"
+
+Configura tu nombre de usuario para todos los repositorios en tu sistema.
+
+git config --global user.name "Alex Smith"
+
+git config --global user.email "tu@email.com"
+
+Configura tu dirección de correo electrónico para todos los repositorios.
+
+git config --global user.email "alex.smith@email.com"
+
+2. Crear y Clonar Proyectos
+Para empezar un proyecto nuevo o traer uno que ya existe.
+
+Comando
+
+Descripción
+
+Ejemplo
+
+git init
+
+Crea un nuevo repositorio de Git vacío en la carpeta actual.
+
+git init
+
+git clone <url>
+
+Clona un repositorio de GitHub (o cualquier otro servicio) a tu máquina local.
+
+git clone https://github.com/usuario/mi-proyecto.git
+
+3. Trabajar con el Repositorio Local
+Estos comandos son para el trabajo diario: agregar archivos, guardar cambios y ver el estado de tu proyecto.
+
+Comando
+
+Descripción
+
+Ejemplo
+
+git status
+
+Muestra el estado de los archivos en tu directorio de trabajo. Te dice qué archivos han sido modificados, cuáles están en el staging area y cuáles no.
+
+git status
+
+git add <archivo>
+
+Agrega un archivo al staging area (área de preparación) para ser incluido en el próximo commit.
+
+git add index.html
+
+git add .
+
+Agrega todos los archivos modificados y nuevos al staging area.
+
+git add .
+
+git commit -m "Mensaje del commit"
+
+Guarda los cambios que están en el staging area de forma permanente en el historial del repositorio.
+
+git commit -m "Añadido el encabezado a la página principal"
+
+4. Ramificación y Fusión (Branches & Merging)
+Las ramas te permiten trabajar en diferentes funcionalidades o correcciones de errores de forma aislada.
+
+Comando
+
+Descripción
+
+Ejemplo
+
+git branch
+
+Muestra una lista de todas las ramas locales y te indica en qué rama te encuentras.
+
+git branch
+
+git checkout <nombre-rama>
+
+Te permite cambiar a otra rama.
+
+git checkout feature/nueva-funcionalidad
+
+git checkout -b <nombre-rama>
+
+Crea una nueva rama y te cambia a ella inmediatamente.
+
+git checkout -b fix/bug-del-login
+
+git merge <rama>
+
+Combina el historial de la rama especificada con la rama en la que te encuentras actualmente.
+
+git merge fix/bug-del-login
+
+5. Sincronizar con Repositorios Remotos
+Para compartir tus cambios con otros o traer los cambios de ellos.
+
+Comando
+
+Descripción
+
+Ejemplo
+
+git remote -v
+
+Muestra las URLs de los repositorios remotos configurados.
+
+git remote -v
+
+git push origin <rama>
+
+Envía tus commits locales a la rama del repositorio remoto (por ejemplo, GitHub).
+
+git push origin main
+
+git pull origin <rama>
+
+Descarga los cambios de la rama remota y los combina en tu rama local.
+
+git pull origin main
+
+6. Inspeccionar el Historial
+Para ver qué cambios se han hecho en el pasado.
+
+Comando
+
+Descripción
+
+Ejemplo
+
+git log
+
+Muestra el historial completo de commits.
+
+git log
+
+git log --oneline
+
+Muestra el historial de commits de forma más concisa.
+
+git log --oneline
+
+Consejo para empezar
+La secuencia más común para trabajar es:
+
+git status (para ver el estado)
+
+git add . (para preparar los cambios)
+
+git commit -m "Descripción del cambio" (para guardar los cambios)
+
+git push origin <nombre-rama> (para subir los cambios)

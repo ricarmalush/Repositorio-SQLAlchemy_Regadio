@@ -1,0 +1,371 @@
+Flujo para crear un repositorio
+
+1- Inicializa tu repositorio:
+    git init
+
+2- git status: 
+    Verificar el estado de los archivos para ver cuáles no están siendo rastreados (que es el caso de todos los archivos al inicio)
+    es decir es com esta mi repositorio ahora mismo. 
+        Buenas Précticas. 
+            1. Siempre debemos Verificar el estado frecuentemente. Esto puede ayudar a evitar o a cometer cambios incorrectos.
+            2. Limpiar el área de trabajo antes de cambiar de rama: git status te ayuda a asegurarte que te área de  trabajo esté
+               limpia antes de moverte a otra rama.
+            3. Utilizar git status antes de commits. Para asegurarte de que todos los cambios deseados están correctamente staged 
+    
+
+
+3- git add . : Añadir los archivos que deseas incluir en tu primer "commit" al área de preparación (staging area):
+    Prepara archivos para hacerle fotografía o commit. Me permite eligir que archivos deseo subir.
+    Ejemplo:
+        git add : nombre del fichero -> Me sube el fichero deseado/os
+        git add .     :Añade todos los ficheros que tengo en la zona de trabajo en la zona de staging.
+        git add -A    :Añade todos los ficheros que tengo en la zona de trabajo en la zona de staging.
+        git add --all :Añade todos los ficheros que tengo en la zona de trabajo en la zona de staging.
+        git add *.txt -> Esto si quiero subir todos los archivos con extensión txt.
+
+
+
+4- git commit -m "Initial commit": Hacer el "commit" para guardar los cambios en el historial local del repositorio, con un mensaje descriptivo.
+    Que guarda un commit:
+
+        1. Id (ID): Es el identificador único de cada "commit". Git utiliza un código alfanumérico largo (un hash SHA-1) que actúa como la
+         "huella digital" del "commit". Permite a Git referirse a un "commit" específico y saber si ha sido modificado.
+
+        2. Mensaje: Es el texto descriptivo que proporcionas al crear el "commit". Un buen mensaje de "commit" explica por qué se hicieron los cambios, 
+        qué problemas resuelven o qué características añaden.
+
+        3. Fecha y Hora: Es la marca de tiempo que registra cuándo se creó el "commit".
+
+        4. Autor: Es la persona que hizo los cambios y creó el "commit", identificada por su nombre y dirección de correo electrónico.
+
+        5. Referencia a ese momento de la historia: Esta es una referencia al "commit" o "commits" que lo preceden (sus "parents"). 
+        Esta referencia es lo que conecta todos los "commits" en una cadena, creando el historial completo del proyecto. Cada "commit" 
+        es un punto en esa historia que apunta al punto anterior
+
+        Nota: Para Eliminar el repositorio de Git antiguo
+            rm -rf .git
+
+        -- Reseumen de los pasos para subir a GitHub
+            # 1. Navega a tu proyecto
+            # cd Portafolio/backend/SQLALCHEMY_REGADIO main 
+
+            # 2. Inicializa el repositorio local
+            git init
+
+            # 3. Agrega todos los archivos
+            git add .
+
+            # 4. Confirma los cambios
+            git commit -m "first commit"
+
+            # 5. Renombra la rama principal
+            git branch -M main
+
+            # 6. Conecta con el repositorio remoto
+            git remote add origin https://github.com/tu-usuario/tu-repositorio.git
+
+            # 7. Sube los cambios
+            git push -u origin main
+
+    
+-----------------------------------------------------------------------------------------------------------------------------------
+
+En Git, el HEAD es un puntero o una referencia que apunta al último "commit" de la rama en la que te encuentras.
+
+Es como un marcador que te dice dónde estás exactamente en el historial del repositorio.
+
+Cuando haces un nuevo "commit", HEAD se mueve automáticamente para apuntar a ese nuevo "commit".
+
+Cuando cambias de rama (con git checkout o git switch), HEAD se mueve para apuntar al último "commit" de la nueva rama.
+
+El HEAD te permite saber en todo momento en qué "commit" se basa tu "working directory" (área de trabajo).
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+El "staging area" o área de preparación es un paso intermedio entre tu área de trabajo (donde editas los archivos) y tu repositorio local 
+(donde se guardan los "commits").
+
+Se podría definir como un lugar temporal para organizar y seleccionar los cambios que quieres incluir en tu próximo "commit".
+
+Cuando haces cambios en un archivo, esos cambios están en tu "working area" o "área de trabajo".
+
+Para incluirlos en el siguiente "commit", usas git add. Este comando mueve los cambios seleccionados al área de preparación.
+
+Finalmente, usas git commit para guardar una instantánea de todo lo que está en el área de preparación en el historial de tu repositorio local.
+
+-----------------------------------------------------------------------------------------------------------------------------------
+staging: Los pasos para llegar a un repositorio remoto
+
+1- Área de trabajo( working área): Es donde están actualmente mis archivos. "git add"
+2. Área de preparación (staging área): El área donde van a estar los archivos preparados para hacerle una fotografía o instantanea o un "git commit".
+3. Repositorio local (commit área): Sería la base de datos que serían los archivos que hemos pasado a la zona de stating "git push" 
+4. Repositoio Remoto: Es cuando se suben a listos a producción.Listos para hacer un git pull / git clone. Es decir bajarnos los cambios.
+
+-----------------------------------------------------------------------------------------------------------------------------------
+Git log: Se utiliza para ver el historial de "commits" de tu repositorio.
+Cuando ejecutas git log, te mostrará una lista de todos los "commits" realizados en la rama actual, en orden cronológico inverso (el más reciente 
+primero). Para cada "commit", te mostrará la siguiente información (que es la misma que vimos antes que contiene un "commit"):
+ID (hash SHA-1): El identificador único del "commit".
+
+Autor: Quién hizo el "commit".
+
+Fecha y Hora: Cuándo se hizo el "commit".
+
+Mensaje: La descripción del "commit".
+
+¿Para qué sirve git log?
+
+Entender la historia: Te permite ver cómo ha evolucionado el proyecto a lo largo del tiempo.
+
+Revisar cambios: Puedes ver qué se ha hecho, quién lo hizo y cuándo.
+
+Los git log más utilizados, organizados por su función:
+
+1. Para ver el historial de forma concisa (formato):
+
+   git log --oneline
+
+    ¿Para qué sirve? Muestra cada "commit" en una sola línea, incluyendo solo el ID corto del "commit" y el mensaje. Es ideal para una visión rápida y compacta del historial.
+
+    Ejemplo:
+
+    a1b2c3d Mensaje del commit 3
+    e4f5g6h Mensaje del commit 2
+    i7j8k9l Mensaje del commit 1
+
+   git log --graph --oneline --decorate --all
+
+    ¿Para qué sirve? Es una combinación muy potente. graph muestra un gráfico ASCII de la estructura de las ramas, oneline para concisión, 
+    decorate muestra dónde están las ramas y etiquetas, y all muestra el historial de todas las ramas (locales y remotas). Fundamental para 
+    entender fusiones y bifurcaciones.
+
+2. Para ver los detalles de los cambios (diff):
+
+    git log -p (o git log --patch)
+
+        ¿Para qué sirve? Muestra no solo el mensaje del "commit", sino también las diferencias exactas (el "diff" o parche) de los cambios introducidos 
+        por cada "commit". Esencial para revisar qué se modificó.
+
+    git log --stat
+
+        ¿Para qué sirve? Muestra un resumen estadístico de los cambios en cada "commit": qué archivos se modificaron, cuántas líneas se añadieron 
+        y cuántas se eliminaron.
+
+    3. Para filtrar el historial (buscar "commits"):
+
+        git log -n <número> (ej. git log -n 5)
+
+            ¿Para qué sirve? Limita el número de "commits" que se muestran. Muy útil si solo quieres ver los últimos N "commits".
+
+        git log --author="<nombre del autor>" (ej. git log --author="Juan Perez")
+
+            ¿Para qué sirve? Muestra solo los "commits" hechos por un autor específico.
+
+        git log --grep="<patrón>" --i (ej. git log --grep="bug fix" --i)
+
+            ¿Para qué sirve? Filtra los "commits" por palabras clave en el mensaje del "commit". La opción --i hace que la búsqueda sea insensible a mayúsculas y minúsculas.
+
+        git log <ruta_del_archivo> (ej. git log src/main.py)
+
+            ¿Para qué sirve? Muestra solo los "commits" que afectaron a un archivo o carpeta específica.
+
+        git log --since="YYYY-MM-DD" (ej. git log --since="2024-01-01")
+
+            ¿Para qué sirve? Muestra "commits" a partir de una fecha específica. También puedes usar yesterday, 2 weeks ago, etc.
+
+        git log <rama1>..<rama2> (ej. git log main..feature-branch)
+
+            ¿Para qué sirve? Muestra los "commits" que están en feature-branch pero no en main. Muy útil para ver qué cambios únicos tiene una rama.
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+El comando git show:
+
+Se utiliza para mostrar los detalles de un objeto de Git, generalmente un "commit", una etiqueta (tag) o un árbol (tree).
+
+    Su uso más común es para inspeccionar los detalles de un único "commit".
+
+    Cuando usas git show con un ID de "commit", te mostrará:
+
+    El ID del "commit" completo (el hash SHA-1).
+
+    El autor y la fecha del "commit".
+
+    El mensaje del "commit".
+
+    Y, lo más importante, el "diff" (las diferencias) introducidas por ese "commit". Es decir, te muestra qué líneas fueron añadidas, eliminadas 
+    o modificadas en los archivos.
+
+    ¿Para qué sirve git show?
+    Inspeccionar un "commit" específico: Si ya conoces el ID de un "commit" y quieres ver exactamente qué cambios introdujo y por qué.
+
+    Detalle vs. Historial: A diferencia de git log (que muestra una lista de "commits"), git show se enfoca en la información detallada de un 
+    solo "commit" o un objeto específico. Es como hacer un "zoom" en un punto concreto de la historia.
+-----------------------------------------------------------------------------------------------------------------------------------
+
+Ejemplos de uso de git show
+
+    1. Mostrar los detalles del último "commit" (el de la rama actual):
+        Este es el uso más básico. Si no especificas ningún ID, git show te mostrará la información y el "diff" del último "commit".
+
+        git show
+
+    2. Mostrar un "commit" específico usando su ID:
+        Si conoces el ID (o parte del ID) de un "commit" en particular, puedes pasárselo a git show para ver sus detalles.
+
+        git show a1b2c3d  # Reemplaza 'a1b2c3d' con el ID real de tu commit
+        (Puedes obtener los IDs de los "commits" con git log).
+
+    3. Mostrar el "commit" anterior al actual:
+        Puedes usar referencias relativas al HEAD (el "commit" actual) para ver "commits" anteriores sin necesidad de su ID completo.
+
+        git show HEAD~1  # Muestra el commit inmediatamente anterior al HEAD
+        git show HEAD~2  # Muestra el commit dos antes del HEAD
+
+    4. Mostrar las diferencias introducidas por un "commit" en un archivo específico:
+        Si solo quieres ver qué cambios hizo un "commit" en un archivo en particular (y no en todos los archivos de ese "commit").
+
+        git show <ID_del_commit> -- <ruta_del_archivo>
+        # Ejemplo: git show a1b2c3d -- src/main.py
+        Ver el contenido de un archivo en un "commit" específico:
+        Esto te permite ver cómo era un archivo en un momento dado de la historia, sin necesidad de hacer un "checkout" de ese "commit".
+
+
+        git show <ID_del_commit>:<ruta_del_archivo>
+        # Ejemplo: git show a1b2c3d:src/main.py
+
+    5. git log --stat: es una opción de git log que te proporciona un resumen estadístico de los cambios en cada "commit".
+        En lugar de mostrarte el "diff" completo línea por línea (como lo hace git log -p), --stat te da una visión rápida de:
+        Los archivos que fueron modificados en ese "commit".
+        Cuántas líneas se añadieron y cuántas se eliminaron en cada uno de esos archivos.
+
+        ¿Para qué sirve?
+            Es muy útil para tener una idea general de la magnitud y el tipo de cambios que se hicieron en un "commit" sin tener que revisar 
+            cada línea de código. Te ayuda a identificar rápidamente si un "commit" fue pequeño, grande, o si afectó a muchos archivos diferentes.
+
+    6. git restore --staged <archivo>: Este comando sirve para deshacer la acción de git add para un archivo específico (o varios).
+        Función: Mueve los cambios de un archivo del área de preparación (staging area) de vuelta a tu área de trabajo (working area).
+
+        Importante: Este comando no descarta tus cambios. Simplemente los saca del "staging area" para que no se incluyan en el siguiente 
+        "commit". El archivo modificado seguirá existiendo en tu disco duro con los cambios, pero Git dejará de considerarlo "preparado 
+        para el commit".
+
+-----------------------------------------------------------------------------------------------------------------------------------
+    
+    Las etiquetas (tags) en Git son como marcadores permanentes o "snapshots" en puntos específicos del historial de tu repositorio. 
+    Se utilizan principalmente para marcar versiones importantes de tu proyecto, como las versiones de lanzamiento (por ejemplo, 
+    v1.0, v2.0-beta, etc.).
+
+    Diferencia clave con las ramas (branches):
+       Ramas (branches): Son punteros que se mueven a medida que haces nuevos "commits". Representan líneas de desarrollo activas.
+
+       Etiquetas (tags): Son punteros estáticos que no se mueven. Una vez que creas una etiqueta en un "commit" específico, siempre apuntará a ese 
+       mismo "commit".
+
+       Tipos de etiquetas:
+        Existen dos tipos principales de etiquetas:
+
+        Etiquetas ligeras (Lightweight Tags): Son como un puntero simple a un "commit". No contienen información adicional.
+
+        Etiquetas anotadas (Annotated Tags): Son más completas. Se almacenan como objetos completos en la base de datos de Git y contienen 
+        metadatos como el nombre del etiquetador, el correo electrónico, la fecha y un mensaje de etiquetado. Son las que se recomiendan para 
+        las versiones de lanzamiento.
+
+        Listar todas las etiquetas:
+            
+            1. git tag
+
+        Crear una etiqueta anotada:
+
+            2. git tag -a v1.0 -m "Versión 1.0 de lanzamiento"
+
+        Crear una etiqueta ligera:
+
+            3. git tag v1.0-beta
+
+        Mostrar los detalles de una etiqueta (especialmente útil para etiquetas anotadas):
+
+            4. git show v1.0
+
+        Eliminar una etiqueta localmente:
+
+            5. git tag -d v1.0-beta
+
+        Subir etiquetas a un repositorio remoto (GitHub, etc.):
+
+            6. git push origin --tags
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+¿Qué es una Rama (Branch) en Git?
+
+Una rama en Git es, en esencia, un puntero ligero y móvil a uno de tus "commits". Imagina que tu historial de "commits" es una línea de tiempo. U
+na rama es simplemente una etiqueta que apunta al último "commit" de una secuencia de trabajo.
+
+Propósito principal: Las ramas permiten trabajar en diferentes líneas de desarrollo de forma independiente y paralela. Puedes crear una rama para 
+una nueva característica, un arreglo de un error, o para experimentar, sin afectar el código principal o estable de tu proyecto.
+
+Ligereza: Las ramas son increíblemente ligeras de crear y cambiar en Git, a diferencia de lo que ocurre en otros sistemas de control de versiones.
+
+La rama main (o master)
+Por convención, la rama principal de un repositorio (la que se crea por defecto al inicializar un repositorio) se llama main (o master en 
+repositorios más antiguos). Esta rama se considera la línea de desarrollo estable o "producción".
+
+¿Cómo funcionan las ramas?
+Cuando creas una nueva rama, Git simplemente crea un nuevo puntero que apunta al "commit" actual. Cuando cambias a esa nueva rama y haces "commits", 
+los nuevos "commits" se añadirán a esa rama, y el puntero de la rama se moverá. La rama original (por ejemplo, main) se quedará apuntando a su 
+último "commit" antes de que crearas la nueva rama, manteniéndola estable.
+
+Comandos de Ramas más Comunes:
+
+Listar las ramas:
+
+    1. git branch: Muestra todas las ramas locales y marca la rama actual con un asterisco.
+
+    2. git branch -a: Muestra todas las ramas, incluyendo las remotas.
+
+Crear una nueva rama:
+
+    3. git branch <nombre-de-la-rama>: Crea una nueva rama, pero no te cambia a ella. La nueva rama apuntará al mismo "commit" que la rama actual.
+
+    git branch mi-nueva-feature
+
+    Cambiar a una rama existente:
+
+    4. git switch <nombre-de-la-rama> (recomendado para Git moderno): Te cambia a la rama especificada.
+
+    5. git checkout <nombre-de-la-rama> (más antiguo, pero aún funciona): Hace lo mismo.
+
+
+    6. git switch mi-nueva-feature
+
+    Crear y cambiar a una nueva rama (atajo):
+
+    7. git switch -c <nombre-de-la-rama> (recomendado para Git moderno): Crea la rama y te cambia a ella inmediatamente.
+
+    8. git checkout -b <nombre-de-la-rama> (más antiguo): Hace lo mismo.
+
+    9. git switch -c mi-nueva-feature
+
+    Fusionar una rama (integrar cambios):
+
+    10. git merge <rama-a-fusionar>: Integra los cambios de la rama especificada en la rama actual. Si estás en main y ejecutas 
+        git merge mi-nueva-feature, los cambios de mi-nueva-feature se traerán a main.
+
+
+    11. git switch main        # Primero, asegúrate de estar en la rama destino
+    12. git merge mi-nueva-feature # Luego, fusiona la rama de la feature
+
+    Eliminar una rama:
+
+    13. git branch -d <nombre-de-la-rama>: Elimina una rama de forma segura (solo si ya se ha fusionado).
+
+    14. git branch -D <nombre-de-la-rama>: Elimina una rama forzosamente (incluso si no se ha fusionado). Útil para ramas experimentales que no 
+    quieres conservar.
+
+    15. git branch -d mi-nueva-feature
+    
+    Las ramas son fundamentales para el trabajo en equipo y para mantener el código base principal limpio y funcional mientras se desarrollan 
+    nuevas funcionalidades o se corrigen errores.
+
+-----------------------------------------------------------------------------------------------------------------------------------

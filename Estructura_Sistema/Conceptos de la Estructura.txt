@@ -1,0 +1,68 @@
+1. 
+
+    except Exception as e:
+                self.db.rollback() 
+                raise e # Vuelve a lanzar la excepción para que la capa superior la maneje
+
+    Cuando la excepción e se relanza, la función o método que llamó a tu método de repositorio recibirá esa excepción. 
+    La capa superior (por ejemplo, tu capa de servicios o un endpoint de API) puede entonces usar un try...except 
+    para capturar esa excepción y decidir cómo manejarla:
+
+    Registrar el error: Guardar los detalles del error en un log para depuración.
+
+    Devolver un mensaje de error: En el caso de una API, devolver un código de estado HTTP 500 y un mensaje de error al cliente.
+
+    Reintentar la operación: En algunos casos (errores transitorios), la capa superior podría intentar la operación de nuevo.
+
+    Notificar al usuario: Mostrar un mensaje amigable al usuario sobre lo que sucedió.
+
+    En resumen:
+
+    El rollback() es una acción interna del repositorio/servicio para asegurar la consistencia de la base de datos. 
+    La raise e es la señal que se envía a las capas superiores para que sepan que una operación falló y por qué 
+    (el tipo y mensaje de la excepción). La capa superior reacciona a esa señal (la excepción), no a un mensaje explícito
+    de que se hizo un rollback.
+
+-----------------------------------------------------------------------------------------------------------------------------
+2. back_populates
+
+    back_populates sirve para establecer una relación bidireccional (doble sentido) entre dos modelos relacionados en SQLAlchemy, 
+    de forma que cuando modificas una de las partes de la relación, la otra parte se actualiza automáticamente.
+    En SQLAlchemy es muy similar a las propiedades de navegación en frameworks como Entity Framework de .NET.
+
+    walkway: Mapped["Walkway"]: Un usuario está asociado a un único Walkway (es una relación de "muchos a uno" desde la perspectiva 
+    del User).
+
+    relationship("Walkway", ...): Indica que este campo es una relación con el modelo Walkway.
+
+    -----------------------------------
+    Beneficios Clave de back_populates
+    -----------------------------------
+
+    Consistencia en memoria: Asegura que las relaciones en ambos lados estén siempre sincronizadas en la memoria de tu aplicación, 
+    incluso antes de que los cambios se confirmen en la base de datos.
+
+    Eficiencia: Evita la necesidad de recargar objetos de la base de datos para ver los cambios en las relaciones inversas.
+
+    Claridad de Código: Hace que las relaciones bidireccionales sean explícitas y más fáciles de entender.
+
+    Evita Errores: Reduce la posibilidad de inconsistencias entre la representación de los objetos en tu aplicación y el estado 
+    real de la base de datos antes de un commit.
+
+    En resumen, back_populates es la forma moderna y recomendada en SQLAlchemy para definir relaciones bidireccionales, garantizando 
+    que ambos lados de la relación se mantengan actualizados automáticamente en la memoria cuando uno de ellos es modificado.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+3. El método __repr__
+
+def __repr__(self):
+        return f"<UserType(id={self.id}, name='{self.name}')>"
+
+El método __repr__ es la cereza del pastel. No afecta al funcionamiento de la base de datos, pero es vital para la experiencia del desarrollador. 
+Al imprimir un objeto se obtiene una salida clara y concisa que te ayuda a depurar y entender el estado del programa.
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------

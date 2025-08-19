@@ -1,0 +1,188 @@
+Complejidad de los test el orden en que se podrían hacer
+
+    1- UserType (Listo)
+
+    2- Walkway (Listo)
+
+    3- AccessScheduleRule (Depende de Walkway)
+
+    4- User (Depende de UserType, Walkway, AccessScheduleRule)
+
+    5- Notification (Depende de User)
+
+    6- UserWateringSchedule (Depende de User)
+
+    7- WateringEvent (Depende de User, Walkway, UserWateringSchedule)
+
+---------------------------------------------------------------------------------------------------
+
+1- Primero probsar estos comandos para probar los test
+    cd ~/Portafolio
+    source backend/SQLALCHEMY_REGADIO/venv/bin/activate
+
+2- Si por algún motivo no funciona algún import ejecutar los siguientes comandos
+
+    ❯ cd backend/SQLALCHEMY_REGADIO
+    ❯ source venv/bin/activate
+
+---------------------------------------------------------------------------------------------------
+
+# =================================================================================
+# COMANDOS PARA EJECUTAR TESTS ESPECÍFICOS DE USER_TYPE_REPOSITORY
+# =================================================================================
+
+# Así se prueban todos los test
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_type_repository.py
+
+    1- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_type_repository.py::test_get_user_type_by_name
+    2- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_type_repository.py::test_get_all_user_types
+    3- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_type_repository.py::test_update_user_type
+    4- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_type_repository.py::test_delete_user_type
+
+---------------------------------------------------------------------------------------------------
+# =================================================================================
+# COMANDOS PARA EJECUTAR TESTS ESPECÍFICOS DE WALKWAY_REPOSITORY
+# =================================================================================
+
+# Así se prueban todos los test
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py
+
+1- test_create_walkway (Verifica la creación de un nuevo andador)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_create_walkway
+
+2- test_get_walkway_by_id (Verifica la obtención de un andador por su ID)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_get_walkway_by_id
+
+3- test_get_walkway_by_id_not_found (Verifica que se devuelve None si el andador no existe)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_get_walkway_by_id_not_found
+
+4- test_get_by_name (Verifica la obtención de un andador por su nombre)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_get_by_name
+
+5- test_get_by_name_not_found (Verifica que se devuelve None si el andador por nombre no existe)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_get_by_name_not_found
+
+6- test_get_all_walkways (Verifica la obtención de todos los andadores)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_get_all_walkways
+
+7- test_update_walkway (Verifica la actualización de un andador existente)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_update_walkway
+
+8- test_update_walkway_not_found (Verifica que update devuelve None si el andador no existe)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_update_walkway_not_found
+
+9- test_delete_walkway (Verifica la eliminación de un andador)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_delete_walkway
+
+10- test_delete_walkway_not_found (Verifica que delete devuelve False si el andador no existe)
+
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_walkway_repository.py::test_delete_walkway_not_found
+
+# =================================================================================
+# COMANDOS PARA EJECUTAR TESTS ESPECÍFICOS DE ACCESS_SCHEDULE_RULE_REPOSITORY
+# =================================================================================
+
+# Así se prueban todos los test
+pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_access_schedule_rule_repository.py
+
+1- Test de creación exitosa de una regla:
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_access_schedule_rule_repository.py::test_service_create_access_rule_success
+
+2- Test para cuando el user_type_id no existe:
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_access_schedule_rule_repository.py::test_service_create_access_rule_user_type_not_found
+
+3- Test para un día de la semana no válido:
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_access_schedule_rule_repository.py::test_service_create_access_rule_invalid_day_of_week
+
+4- Test para un rango de horas no válido:
+pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_access_schedule_rule_repository.py::test_service_create_access_rule_invalid_time_range
+
+5- Test para intentar eliminar una regla que no existe:
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_access_schedule_rule_repository.py::test_service_delete_access_rule_not_found
+
+# =================================================================================
+# COMANDOS PARA EJECUTAR TESTS ESPECÍFICOS DE USER_REPOSITORY
+# =================================================================================
+
+# Así se prueban todos los test
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py
+
+ 1- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_create_user
+ 2- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_get_by_id 
+ 3- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_get_by_id_not_found  
+ 4- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_get_by_username 
+ 5- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_get_by_username_not_found 
+ 6- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_get_by_email
+ 7- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_get_by_email_not_found 
+ 8- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_update_user
+ 9- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_repository.py::test_delete_user
+
+ # =================================================================================
+# COMANDOS PARA EJECUTAR TESTS ESPECÍFICOS DE NOTIFICATION
+# =================================================================================
+# Así se prueban todos los test
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py
+
+1- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_create_notification_success
+2- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_get_all_by_user_id_unread_only
+3- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_get_all_by_user_id_read_only
+4- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_mark_as_read_success
+5- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_mark_as_read_not_found
+6- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_mark_all_as_read_success
+7- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_mark_all_as_read_no_unread_notifications
+8- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_delete_notification_success
+9- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_notification_repository.py::test_delete_notification_not_found
+
+
+
+# =================================================================================
+# COMANDOS PARA EJECUTAR TESTS ESPECÍFICOS DE USER_WATERING_SCHEDULE_REPOSITORY
+# =================================================================================
+
+# Así se prueban todos los test
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py
+
+1- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_create_schedule_success
+2- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_by_id_success
+3- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_by_id_not_found
+4- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_schedules_for_user_without_date
+5- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_schedules_for_user_with_date
+6- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_overlapping_schedules_found
+7- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_overlapping_schedules_not_found
+8- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_overlapping_schedules_with_exclusion
+9- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_upcoming_schedules_found
+10- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_get_schedules_for_walkway_on_date
+11- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_user_watering_schedule_repository.py::test_update_schedule_success
+
+
+# =================================================================================
+# COMANDOS PARA EJECUTAR TESTS ESPECÍFICOS DE WATERING_EVENT_REPOSITORY
+# =================================================================================
+
+# Así se prueban todos los test
+    pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py
+
+1- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_user_watering_schedule
+2- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_create_watering_event
+3- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_get_watering_event_by_id
+4- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::get_total_water_used
+5- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_get_all_watering_events
+6- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_update_watering_event
+7- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_delete_watering_event
+8- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_delete_non_existent_watering_event
+9- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_get_events_for_user
+10- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_get_events_by_schedule
+11- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_get_recent_events
+12- pytest -s -v backend/SQLALCHEMY_REGADIO/tests/repositories/test_watering_event_repository.py::test_get_total_water_used
+
+
+
